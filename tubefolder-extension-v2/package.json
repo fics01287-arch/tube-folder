@@ -1,6 +1,6 @@
 {
   "name": "tubefolder-extension-v2",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "튜브폴더 v2 — React + TypeScript + Vite 기반 MV3 크롬 확장",
   "type": "module",

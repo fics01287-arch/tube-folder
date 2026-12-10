@@ -9,3 +9,4 @@ dev-key.pem
 *.timestamp-*.mjs
 # 번들 보고서(scripts/bundleReport.mjs가 빌드마다 만드는 부산물 — 제3자 라이선스 고지 검사용, 2026-11-18)
 build-report/
+tools/manual/shots/
