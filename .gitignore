@@ -3,3 +3,4 @@ dist/
 *.tsbuildinfo
 .claude/settings.local.json
 .wrangler/
+튜브폴더_설치/
