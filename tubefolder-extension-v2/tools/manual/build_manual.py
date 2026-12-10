@@ -267,23 +267,14 @@ figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px soli
 .notice{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:14px 18px;white-space:pre-wrap;font-family:inherit;font-size:.92rem;line-height:1.7}
 .oss{font-size:.92rem;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:22px}
 .feat li{margin:5px 0}.meta{color:var(--sub);font-size:.9rem}
-#toTop{position:fixed;bottom:18px;left:8px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 14px;border-radius:22px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
-#toTop.show{opacity:1;pointer-events:auto}
+/* 「↑ 목차」 버튼 — 스크립트 없이 CSS만으로 동작(확장 프로그램 페이지는 인라인 스크립트를 CSP가 막아 오류가 기록됨).
+   목차(#toc)가 화면 위로 완전히 벗어나면 나타나고, 위치는 본문 왼쪽 여백(버튼 너비 84px의 1.5배 + 14px 간격, 최소 8px). */
+body{timeline-scope:--toc}#toc{view-timeline:--toc block}
+#toTop{position:fixed;bottom:18px;left:max(8px,calc(50% - 450px + 44px - 126px - 14px));width:84px;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:9px 0;border-radius:22px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:50}
+@supports (animation-timeline:view()){
+#toTop{animation:tfShow linear both;animation-timeline:--toc;animation-range:exit 98% exit 100%}
+@keyframes tfShow{from{opacity:0;pointer-events:none}to{opacity:1;pointer-events:auto}}}
 @media print{#toTop{display:none}.page{border:0;padding:0}.shot-pending{display:none}}
-'''
-JS='''
-(function(){
-  var btn=document.getElementById('toTop'),toc=document.getElementById('toc'),pg=document.querySelector('.page');
-  function place(){
-    var r=pg.getBoundingClientRect(),cs=getComputedStyle(pg),pad=parseFloat(cs.paddingLeft)||0,w=btn.offsetWidth||70;
-    var left=r.left+pad-w*1.5-14; btn.style.left=Math.max(8,left)+'px';
-  }
-  function upd(){
-    var past=toc.getBoundingClientRect().bottom<0;
-    btn.classList.toggle('show',past); place();
-  }
-  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-})();
 '''
 def build():
     toc=[]
@@ -301,7 +292,7 @@ def build():
     html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>튜브폴더 v2 사용설명서</title><style>{CSS}</style></head>
-<body><main class="page">{''.join(body)}</main><a id="toTop" href="#toc">↑ 목차</a><script>{JS}</script></body></html>'''
+<body><main class="page">{''.join(body)}</main><a id="toTop" href="#toc">↑ 목차</a></body></html>'''
     open(OUT,'w',encoding='utf-8',newline='\n').write(html)
     print('written',os.path.normpath(OUT),len(html),'bytes')
 build()
