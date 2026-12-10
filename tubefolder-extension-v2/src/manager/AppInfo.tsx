@@ -8,13 +8,18 @@ import { APP_VERSION, BUG_REPORT_EMAIL, DEVELOPER_NAME, INITIAL_DEV_DATE, LAST_M
 import { useEscapeClose } from './useEscapeClose';
 
 const NOTICES_FILE = 'THIRD_PARTY_NOTICES.txt';
+const MANUAL_FILE = '!튜브폴더_사용설명서.html';
 
 // 확장 매니저는 chrome-extension://<id>/ 아래, PWA·일반 웹은 현재 문서 기준 상대 주소(base './')로 연다.
-function noticesUrl(): string {
+function fileUrl(file: string): string {
   if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.getURL === 'function') {
-    return chrome.runtime.getURL(NOTICES_FILE);
+    return chrome.runtime.getURL(encodeURI(file));
   }
-  return new URL(NOTICES_FILE, document.baseURI).href;
+  return new URL(file, document.baseURI).href;
+}
+
+function noticesUrl(): string {
+  return fileUrl(NOTICES_FILE);
 }
 
 export default function AppInfo() {
@@ -35,6 +40,20 @@ export default function AppInfo() {
       setNoticeError(
         '오픈소스 라이선스 고지 파일(THIRD_PARTY_NOTICES.txt)을 열 수 없습니다. 파일이 없거나(재설치가 필요할 수 있습니다) 오프라인 상태일 수 있습니다.'
       );
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // 사용설명서(HTML) 열기 — 배포물 최상위에 같이 들어 있는 파일을 새 탭으로 연다(없으면 안내 문구).
+  async function openManual() {
+    setNoticeError('');
+    const url = fileUrl(MANUAL_FILE);
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch {
+      setNoticeError('사용설명서 파일을 열 수 없습니다. 파일이 없거나 설치가 불완전할 수 있습니다. 다시 설치하거나 개발자에게 알려 주세요.');
       return;
     }
     window.open(url, '_blank', 'noopener');
@@ -76,6 +95,9 @@ export default function AppInfo() {
               </p>
             )}
             <div className="tf-sync-actions">
+              <button className="tf-btn" onClick={openManual}>
+                사용설명서 열기
+              </button>
               <button className="tf-btn" onClick={openNotices}>
                 오픈소스 라이선스 보기
               </button>
