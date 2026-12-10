@@ -3,9 +3,11 @@
 실행: python tools/manual/build_manual.py  → public/!튜브폴더_사용설명서.html 생성(빌드 때 dist 최상위로 복사되어 zip 최상위에 들어감)
 캡처 원본은 tools/manual/shots/ (이미지는 base64로 HTML 안에 내장). 앱 기능이 바뀌면 이 파일의 본문을 고친 뒤 다시 실행한다.
 """
-import base64, os, sys
+import base64, html, os, sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(HERE,'..','..','public','!튜브폴더_사용설명서.html')
+INSTALL_TXT=os.path.join(HERE,'..','..','public','!설치방법_먼저읽어주세요.txt')
+INSTALL_NOTICE=html.escape(open(INSTALL_TXT,encoding='utf-8-sig').read().replace('\r\n','\n'))
 APP_VERSION='2.0'
 MODIFIED='2026-12-10'   # 표지 날짜: 앱·설명서 최근 수정일(수동 갱신 — CHANGELOG 도입 전까지)
 
@@ -71,6 +73,9 @@ sec('install','2. 설치 방법',f'''
 <h3 id="pin">2-2. 아이콘 위치 확인하기</h3>
 <p>설치 직후에는 아이콘이 툴바에 바로 보이지 않을 수 있습니다. 주소창 오른쪽의 <b>퍼즐 모양 아이콘</b>을 누른 뒤, 목록에서 「튜브폴더」 옆의 <b>핀 아이콘</b>을 눌러 고정해 두면 매번 퍼즐 메뉴를 열지 않고 바로 누를 수 있습니다.</p>
 {box('rec','','고정해 두지 않아도 쓸 수는 있지만, 매번 퍼즐 메뉴를 열어야 하므로 고정을 권장합니다.')}
+<h3 id="install3">2-3. 설치 안내문(전달용)</h3>
+<p>같은 내용이 압축 파일 맨 위의 <code>!설치방법_먼저읽어주세요.txt</code>에도 들어 있습니다. 다른 사람에게 전달할 때 그대로 붙여 넣어 쓸 수 있습니다.</p>
+<pre class="notice">{INSTALL_NOTICE}</pre>
 ''')
 
 # ---------- 3 시작하기 ----------
@@ -259,6 +264,7 @@ figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px soli
 .box.note{background:#fff9db;border-color:#d4a300}.box.note .ic{background:#d4a300}
 .box.warn{background:#fdecec;border-color:#d33}.box.warn .ic{background:#d33}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;margin:10px 0 18px}
+.notice{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:14px 18px;white-space:pre-wrap;font-family:inherit;font-size:.92rem;line-height:1.7}
 .oss{font-size:.92rem;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:22px}
 .feat li{margin:5px 0}.meta{color:var(--sub);font-size:.9rem}
 #toTop{position:fixed;bottom:18px;left:8px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 14px;border-radius:22px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}

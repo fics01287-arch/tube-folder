@@ -24,6 +24,7 @@ figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px soli
 .box.note{background:#fff9db;border-color:#d4a300}.box.note .ic{background:#d4a300}
 .box.warn{background:#fdecec;border-color:#d33}.box.warn .ic{background:#d33}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;margin:10px 0 18px}
+.notice{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:14px 18px;white-space:pre-wrap;font-family:inherit;font-size:.92rem;line-height:1.7}
 .oss{font-size:.92rem;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:22px}
 .feat li{margin:5px 0}.meta{color:var(--sub);font-size:.9rem}
 #toTop{position:fixed;bottom:18px;left:8px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 14px;border-radius:22px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
@@ -75,6 +76,41 @@ figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px soli
 <h3 id="pin">2-2. 아이콘 위치 확인하기</h3>
 <p>설치 직후에는 아이콘이 툴바에 바로 보이지 않을 수 있습니다. 주소창 오른쪽의 <b>퍼즐 모양 아이콘</b>을 누른 뒤, 목록에서 「튜브폴더」 옆의 <b>핀 아이콘</b>을 눌러 고정해 두면 매번 퍼즐 메뉴를 열지 않고 바로 누를 수 있습니다.</p>
 <div class="box rec"><span class="ic">✓</span><div><b>권장사항</b><br>고정해 두지 않아도 쓸 수는 있지만, 매번 퍼즐 메뉴를 열어야 하므로 고정을 권장합니다.</div></div>
+<h3 id="install3">2-3. 설치 안내문(전달용)</h3>
+<p>같은 내용이 압축 파일 맨 위의 <code>!설치방법_먼저읽어주세요.txt</code>에도 들어 있습니다. 다른 사람에게 전달할 때 그대로 붙여 넣어 쓸 수 있습니다.</p>
+<pre class="notice">[튜브폴더 설치 안내]  ← 이 파일을 먼저 읽어 주세요
+
+튜브폴더는 유튜브 영상을 내 컴퓨터 탐색기처럼 폴더 안에 폴더를 만들어 정리하는 크롬 확장 프로그램입니다. (무료)
+
+■ 설치 방법 (크롬 기준, 3단계)
+
+1. 받으신 tubefolder-extension-v2.zip 파일을 원하는 위치의 &quot;빈 폴더&quot;에 압축 해제하세요.
+   - 이 파일(설치방법 안내)과 manifest.json 이 같은 폴더 안에 보이면 올바르게 푼 것입니다.
+   - 설치 후에는 이 폴더를 옮기거나 지우지 마세요. 폴더가 없어지면 확장 프로그램도 사라집니다.
+
+2. 크롬 주소창에 chrome://extensions 를 입력해 이동하고, 오른쪽 위의 「개발자 모드」를 켜세요.
+
+3. 왼쪽 위의 「압축해제된 확장 프로그램 로드」를 누르고, 1번에서 압축을 푼 폴더(manifest.json 이 바로 들어 있는 폴더)를 선택하세요.
+
+설치가 끝나면 크롬 주소창 오른쪽의 퍼즐 조각 아이콘을 눌러 「튜브폴더」를 찾고, 핀 모양을 눌러 고정해 두면 편합니다.
+
+■ 사용 방법
+
+- 튜브폴더 아이콘을 누르면 관리 화면이 열립니다.
+- 자세한 사용법은 같은 폴더 안의 「!튜브폴더_사용설명서.html」을 열어 보세요.
+  (튜브폴더 화면 오른쪽 위 「정보」→「사용설명서 열기」를 눌러도 열립니다.)
+
+■ 꼭 알아 두세요
+
+- 이 방식으로 설치하면 구글 드라이브 동기화는 쓸 수 없습니다.
+  다른 기기로 옮길 때는 「백업」으로 파일을 저장해 「업로드」로 불러오세요.
+- 정리한 내용은 이 브라우저에만 저장됩니다. 가끔 「백업」으로 파일을 저장해 두면 안심입니다.
+- 새 버전은 자동으로 갱신되지 않습니다. 새 zip을 받으면 먼저 「백업」을 해 두고, 같은 폴더에 덮어쓴 뒤
+  chrome://extensions 에서 튜브폴더 카드의 새로고침(↻) 아이콘을 누르세요.
+
+■ 문의
+오류나 궁금한 점: fics01287@gmail.com
+</pre>
 <h2 id="start">3. 시작하기</h2>
 <h3 id="screen">3-1. 관리 화면 한눈에 보기</h3>
 <p>툴바의 튜브폴더 아이콘을 누르면 관리 화면이 <b>새 탭</b>으로 열립니다. 이미 열려 있으면 그 탭이 앞으로 나옵니다. 화면은 위에서 아래로 다음과 같이 구성됩니다.</p>
