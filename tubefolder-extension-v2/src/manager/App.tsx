@@ -2310,6 +2310,17 @@ export default function App() {
               title="선택"
               aria-label={`"${node.name}" 선택`}
             />
+            {/* (2026-12-10) 휴지통 안 영상에도 폴더와 같은 개별 복원 버튼 */}
+            {currentFolderId === store.trashId && (
+              <button
+                className="tf-btn tf-btn-icon"
+                onClick={() => handleRestore(node.id)}
+                title="복원"
+                aria-label={`"${node.name}" 복원`}
+              >
+                ↩
+              </button>
+            )}
           </span>
         )}
       </>
@@ -2532,6 +2543,17 @@ export default function App() {
               title="선택"
               aria-label={`"${node.name}" 선택`}
             />
+            {/* (2026-12-10) 휴지통 안 영상에도 폴더와 같은 개별 복원 버튼 */}
+            {currentFolderId === store.trashId && (
+              <button
+                className="tf-btn tf-btn-icon"
+                onClick={() => handleRestore(node.id)}
+                title="복원"
+                aria-label={`"${node.name}" 복원`}
+              >
+                ↩
+              </button>
+            )}
           </span>
         )}
       </>
@@ -2711,6 +2733,17 @@ export default function App() {
               title="선택"
               aria-label={`"${node.name}" 선택`}
             />
+            {/* (2026-12-10) 휴지통 안 영상에도 폴더와 같은 개별 복원 버튼 */}
+            {currentFolderId === store.trashId && (
+              <button
+                className="tf-btn tf-btn-icon"
+                onClick={() => handleRestore(node.id)}
+                title="복원"
+                aria-label={`"${node.name}" 복원`}
+              >
+                ↩
+              </button>
+            )}
           </span>
         )}
       </>
