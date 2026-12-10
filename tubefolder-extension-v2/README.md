@@ -96,6 +96,8 @@ npm run package             # build 후 dist/ 전체를 tubefolder-extension-v2.
 - 크롬 확장(`chrome.identity`)과 달리 GIS는 진짜 리프레시 토큰이 없는 클라이언트 전용 구현이라, 브라우저 세션이 끊기면 확장보다 "재연결 필요"가 더 자주 뜰 수 있습니다(설계상 불가피 — ROADMAP-CHECKLIST.md 해당 항목 참고).
 - 모바일 브라우저는 탭이 백그라운드로 가면 15분 주기 타이머가 지연될 수 있어, PWA는 "앱을 열 때(포그라운드 복귀)" 동기화가 사실상 주력 트리거입니다.
 
+> **현행(2026-11-27 결정): 이 앱은 현재 모든 기능을 무료로 제공합니다.** `FREE_DISTRIBUTION_MODE=true`라서 아래 Paddle 설정은 **필요하지 않습니다**(되돌릴 수 있도록 코드와 서버를 남겨 둔 기록). 사용설명서는 `public/!튜브폴더_사용설명서.html`(빌드 시 zip 맨 위에 포함)입니다.
+
 ## 유료화(Paddle) 사용 준비 — 개발자 계정 작업 필요
 (2026-07-30, ExtensionPay → Paddle 전환 — 개발자 소재국이 Stripe 비지원국이라 ExtensionPay를 더 쓸 수 없어,
 Merchant of Record이며 한국 판매자를 지원하는 Paddle로 교체했습니다.) 결제 코드는 구현돼 있지만, 실제로
