@@ -233,8 +233,8 @@ export default function LicenseControl({ openSignal }: Props) {
             {FREE_DISTRIBUTION_MODE ? (
               <>
                 <p className="tf-sync-desc">
-                  이 앱은 현재 모든 기능을 무료로 제공합니다. 폴더·영상 개수 제한 없이, 클라우드 동기화까지 자유롭게
-                  사용하실 수 있습니다.
+                  이 앱은 현재 모든 기능을 무료로 제공합니다. 폴더·영상 개수 제한이 없습니다. 클라우드 동기화는 zip 파일로
+                  직접 설치한 경우에는 사용할 수 없습니다.
                 </p>
                 <div className="tf-sync-actions">
                   <button className="tf-btn" onClick={() => setPanelOpen(false)}>

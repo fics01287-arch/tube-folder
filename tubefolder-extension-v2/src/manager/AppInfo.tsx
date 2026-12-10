@@ -9,6 +9,9 @@ import { useEscapeClose } from './useEscapeClose';
 
 const NOTICES_FILE = 'THIRD_PARTY_NOTICES.txt';
 const MANUAL_FILE = '!튜브폴더_사용설명서.html';
+// 법적 페이지(public/legal/) — 확장·PWA 배포물에 같이 들어 있다.
+const TERMS_FILE = 'legal/terms.html';
+const PRIVACY_FILE = 'legal/privacy.html';
 
 // 확장 매니저는 chrome-extension://<id>/ 아래, PWA·일반 웹은 현재 문서 기준 상대 주소(base './')로 연다.
 function fileUrl(file: string): string {
@@ -88,6 +91,11 @@ export default function AppInfo() {
               오작동이나 오류를 발견하셨나요?
               <br />
               <a href={`mailto:${BUG_REPORT_EMAIL}`}>{BUG_REPORT_EMAIL}</a>로 제보해 주세요.
+            </p>
+            <p className="tf-sync-fineprint">
+              <a href={fileUrl(TERMS_FILE)} target="_blank" rel="noopener">이용약관</a>
+              {' · '}
+              <a href={fileUrl(PRIVACY_FILE)} target="_blank" rel="noopener">개인정보처리방침</a>
             </p>
             {noticeError && (
               <p className="tf-sync-fineprint" role="alert">
